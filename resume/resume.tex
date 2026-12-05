@@ -1,0 +1,304 @@
+%-------------------------
+% Resume in Latex
+% Author : Sourabh Bajaj
+% Website: https://github.com/sb2nov/resume
+% License : MIT
+%------------------------
+\documentclass[letterpaper,11pt]{article}
+\usepackage{fontawesome}
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[pdftex]{hyperref}
+\usepackage{fancyhdr}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.75in}
+\addtolength{\evensidemargin}{-0.75in}
+\addtolength{\textwidth}{1.5in}
+\addtolength{\topmargin}{-0.75in}
+\addtolength{\textheight}{1.5in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[2]{
+  \item\small{
+    \textbf{#1}{: #2 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[2]{\resumeItem{#1}{#2}\vspace{-4pt}}
+
+\renewcommand{\labelitemii}{$\circ$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  CV STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+%----------HEADING----------
+\begin{tabular*}{\textwidth}{l@{\extracolsep{\fill}}r}
+  \textbf{\Huge Ahmed Ayman Elkhodary} &
+  \href{https://github.com/aae121}{\faGithub\ \underline{github.com/aae121}}
+  \quad
+  \href{tel:+201102072750}{\faPhone\ \underline{+20-110-207-2750}} \\
+  \href{https://www.linkedin.com/in/ahmed-ayman-elkhodary-b691ab289/}{\faLinkedin\ \underline{linkedin.com/in/ahmedaelkhodary}}
+  \quad
+  \href{mailto:ahmedaymanelkhodary@gmail.com}{\faEnvelope\ \underline{ahmedaymanelkhodary@gmail.com}} \\
+\end{tabular*}
+%----------HEADING----------
+\section{\textbf{Education}}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {The American University in Cairo (AUC)}{New Cairo, Egypt}
+    {B.Sc. in \textbf{Computer Engineering} $|$ Minor: \textbf{Mathematics}}{Feb.\ 2022 -- Jun.\ 2026}
+    \resumeItemListStart
+      \resumeItem{\textbf{Graduation Project (Sponsored by CyShield):} \href{https://github.com/kirollos21/AI-PoC-generator-Thesis}{\textcolor{RoyalBlue}{AI Agentic Vulnerability Exploit Platform}} — Designed a distributed multi-agent system that converts CVE records into verified exploits using LLMs; built scalable FastAPI services (50+ APIs) deployed via Docker/Kubernetes with Prometheus/Grafana observability, achieving a \textbf{35\% improvement} in exploit validation success rate.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {University of Birmingham}{Birmingham, United Kingdom}
+    {School of Engineering} {Fall 2021}
+
+  \resumeSubheading
+    {Egypt British International School (EBIS)}{Cairo, Egypt}
+    {Cambridge International A-Level Graduate (\textbf{A* A* B}, Highest Honors)}{2021}
+
+\resumeSubHeadingListEnd
+\resumeSubHeadingListEnd
+  % \resumeItemListStart
+  %   \resumeItem{Graduation Project (Sponsored by \textit{CyShield})}
+  %     {\href{https://github.com/kirollos21/AI-PoC-generator-Thesis}{\textcolor{RoyalBlue}{AI Agentic PoC Generator}}
+  %     --- \textbf{Python, FastAPI, Docker, Kubernetes, LLMs}:
+  %     Five-agent platform (recon, synthesis, validation, sandboxing, reporting) that autonomously converts
+  %     CVE records into verified exploits via 50+ REST endpoints on Kubernetes with Prometheus/Grafana
+  %     observability; \textbf{35\% higher} verified exploit rate over single-prompt baseline.}
+  % \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+\section{\textbf{Technical Skills}}
+\begin{itemize}[leftmargin=*, itemsep=1pt, topsep=0pt]
+
+  \item \textbf{Languages:} Python, C/C++, SQL/MySQL, Pandas, NumPy, Matplotlit, \quad
+\textbf{Tools:} Git, PyQt5, Squish, 
+\item \textbf{Backend \& Infrastructure:} Linux/UNIX, FastAPI, REST APIs, Docker, Kubernetes, distributed systems
+  \item \textbf{AI \& LLM Systems:} LLM-based systems, Hugging Face Transformers, sentence-transformers, LLM orchestration, CVE analysis pipelines
+  %\item \textbf{Digital Design:} RTL design, FSMs, synchronous design, timing analysis
+
+ % \item \textbf{Embedded \& Networking:} ESP32, FreeRTOS, TCP/IP, Routing \& Switching, BGP, OSPF, Wireshark
+  \item \textbf{Frontend \& UI:} React, JavaScript/TypeScript, HTML, CSS, PyQt5, Figma
+\end{itemize}
+
+
+%-----------EXPERIENCE-----------
+\section{\textbf{Industry Experience}}
+\resumeSubHeadingListStart
+
+  % ---------- Siemens EDA ----------
+  \resumeSubheading
+    {\href{https://aucegypt0-my.sharepoint.com/:i:/g/personal/aae121_aucegypt_edu/IQCoHTCncZiHS4CZlolCfjuJAYWE5JwBDm20amWpK1JY58Q?e=gPrve4}{\textbf{Siemens EDA}}}{CFC Business District, New Cairo, Egypt -- On-site}
+    {\textbf{Software Engineering Intern}}{July 2025 -- August 2025}
+    \resumeItemListStart
+      \resumeItem{Verification Automation}
+        {Automated 90\% of Squish verification point updates using Python and XML parsing, eliminating
+        large-scale manual maintenance across regression workflows used by teams in \textbf{Cairo and Canada}.}
+      \resumeItem{Internal GUI Tool}
+        {Designed and shipped a PyQt5 desktop application for the \textbf{Solido\texttrademark{} Design Environment}
+        enabling engineers to batch-review and update verification points from Squish reports --- reduced a
+        multi-hour manual process to under 5 minutes per build cycle.}
+      \resumeItem{QA \& Regression Pipeline}
+        {Consolidated Squish regression outputs into a unified debugging dashboard; collaborated with the
+        Solido QA team in Agile sprints to close UI test coverage gaps and improve release stability.}
+    \resumeItemListEnd
+
+    % ---------- AUC ML Internship ----------
+\resumeSubheading
+  {\textbf{The American University in Cairo (AUC)}}{Cairo, Egypt -- Hybrid}
+  {\textbf{Machine Learning Engineering Intern}}{June 2025 -- August 2025}
+  \resumeItemListStart
+    \resumeItem{RAG Chatbot Development}
+      {Built a Retrieval-Augmented Generation (RAG) chatbot to assist AUC Library users in accessing policies,
+      services, and academic resources.}
+
+    \resumeItem{Semantic Retrieval Pipeline}
+      {Developed semantic retrieval pipelines using BeautifulSoup, sentence-transformers, and ChromaDB
+      for document embedding and search.}
+
+    \resumeItem{LLM Integration \& UI Development}
+      {Integrated embeddings with a locally hosted \textbf{LLaMA 3.2} model using Ollama and developed
+      an interactive user interface using Streamlit.}
+
+
+ 
+  \resumeItemListEnd
+ 
+
+  %---------- Samsung Electronics ----------
+  \resumeSubheading
+    {\textbf{\href{https://drive.google.com/file/d/1U0yao-5OjK-V7b1bQkj4HoMQYKnwXTbC/view?usp=drivesdk}{Samsung Electronics --- Samsung Innovation Campus}}}{Cairo, Egypt -- Remote}
+    {\textbf{Software Engineering Scholar}}{July 2024 -- October 2024}
+    \resumeItemListStart
+      \resumeItem{Selection \& Scope}
+        {Admitted to Samsung's competitive Innovation Campus program (Egypt cohort) and completed
+        an intensive curriculum covering Python, data analysis pipelines, and applied software
+        engineering practices.}
+      \resumeItem{Applied Project Work}
+        {Delivered multiple Python projects in a sprint-based workflow, applying OOP design patterns,
+        writing unit tests, and presenting technical retrospectives to program mentors.}
+    \resumeItemListEnd
+\newpage
+  % ---------- Orange ----------
+  \resumeSubheading
+    {\textbf{\href{https://aucegypt0-my.sharepoint.com/:i:/g/personal/aae121_aucegypt_edu/IQAq-X7pcqU7QYYI2GnReZ0OAQVISfKnlhO5c53VwY3fSI0?e=vkEaRe}{Orange Egypt}}}{Smart Village, Egypt -- On-site}
+    {\textbf{Information Technology Intern}}{June 2024 -- August 2024}
+    \resumeItemListStart
+      \resumeItem{Workflow Automation System}
+        {Designed and deployed an internship lifecycle management system integrated into Orange HR
+        operations --- automated onboarding, progress tracking, and reporting workflows, cutting
+        end-to-end processing time by \textbf{90\%}.}
+      \resumeItem{Process \& Systems Optimization}
+        {Audited and refactored recurring HR reporting scripts, reducing manual intervention
+        by \textbf{70\%} and enabling non-technical staff to run automated reports independently.}
+    \resumeItemListEnd
+
+\resumeSubheading
+{\href{https://aucegypt0-my.sharepoint.com/:i:/g/personal/aae121_aucegypt_edu/IQB08c2VPT50RKNEpCStRONWAfDXGasKWICtMipYlkvfxfI?e=F9qpXp}{Nokia}}{Cairo, Egypt -- Hybrid}
+{Computer \& Telecommunications Engineering Intern}{Aug 2023 -- Sep 2023}
+
+\resumeItemListStart
+
+\resumeItem{AI Chatbot Development}
+{Developed an AI-powered chatbot prototype for Nokia's website using machine learning techniques to improve customer interaction and automate user support workflows.}
+
+\resumeItem{Technical Presentations}
+{Presented the chatbot architecture, implementation, and integration strategy to Nokia engineers, demonstrating system capabilities and design decisions.}
+
+\resumeItem{Telecommunications Technologies}
+{Gained practical exposure to LTE and 5G architectures through hands-on demonstrations, strengthening understanding of modern mobile network infrastructure and communication systems.}
+
+\resumeItemListEnd
+%-----------PROJECTS-----------
+\section{\textbf{Selected Projects}}
+
+\begin{itemize}[leftmargin=0.15in, label={\textbullet}]
+
+\item \textbf{\href{https://aucegypt0-my.sharepoint.com/:b:/g/personal/aae121_aucegypt_edu/IQBULs29im0ESrrSeyRUrkGAAdv5DhDXLeLgAg__luYKMI4?e=J8mFwv}{Siemens Digital Twin Capstone: Line-Following Robot Simulation}}
+--- \textbf{Python, PID Control, Digital Twins}:
+Developed a digital twin simulation of a differential-drive robot as part of the Siemens Digital Twin Technologies Program.
+Implemented PID-based trajectory tracking using a distributed three-client architecture (Simulator, Controller, and Visualizer) communicating via Innexis Virtual System Interconnect (IVSI).
+Evaluated controller performance under varying path curvature, sensor noise, and external disturbances, optimizing controller parameters for improved tracking accuracy and stability.
+\item \href{https://github.com/aae121/BioScale}{\textcolor{RoyalBlue}{\textbf{BioScale: Smart Body Composition Analyzer} \faLink}}
+--- \textbf{ESP32, FreeRTOS, Embedded Systems}:
+Built an ESP32-based embedded sensing system using FreeRTOS for concurrent sensing, processing, and UART communication tasks.
+Implemented sensing and communication pipelines using ADC-based signal acquisition on an ESP32 platform supporting WiFi/Bluetooth connectivity.
+Computed body composition metrics from sensor readings and user inputs through a real-time processing pipeline.
+\item \href{https://github.com/aae121/AUCourier}{\textcolor{RoyalBlue}{\textbf{AUCourier} \faLink}}
+--- \textbf{React, TypeScript, Figma}:
+Developed a campus delivery platform with a React/TypeScript interface and Figma-designed user flows.
+Implemented blockchain-backed order tracking and AI-based route optimization, reducing estimated delivery time by \textbf{40\%}.
+Built chatbot-based support workflows to improve issue handling and reduce user resolution time.
+
+
+
+% \item \href{https://github.com/aae121/structured-asic-dd2}{\textcolor{RoyalBlue}{\textbf{Structured ASIC Physical Design Flow} \faLink}}
+% --- \textbf{Python, OpenROAD, Static Timing Analysis}:
+% Built a complete physical design pipeline in Python on top of OpenROAD, covering placement, clock tree synthesis, routing, and STA signoff.
+% Performed simulated annealing parameter exploration, achieving a \textbf{38\% reduction in HPWL} on the 6502 benchmark.
+% Implemented timing-driven placement using OpenROAD STA reports to optimize timing-critical paths.
+
+\end{itemize}
+
+ % \resumeSubItem
+  %   {\href{https://github.com/omar-leithym/ArcProjectM2}{\textcolor{RoyalBlue}{RISC-V Pipelined Processor \faLink}}
+  %   --- Verilog, Vivado, RV32I ISA}
+  %   {Designed a 5-stage pipelined 32-bit RISC-V processor in Verilog with ALU, control unit, hazard
+  %   detection, forwarding, and register file. Verified full RV32I and M-extension support in Vivado
+  %   2024.2 via custom test programs and waveform analysis confirming correct branching, memory,
+  %   and arithmetic execution.}
+% \resumeSubItem
+% {\textcolor{RoyalBlue}{OpenFrame Multi-Project ASIC Macro Hardening}
+% --- Verilog, OpenLane/LibreLane, OpenSTA, Sky130}
+% {Hardened an RTL design into an OpenFrame multi-project chip slot, targeting a fixed macro footprint with 38 GPIOs.
+% Implemented full physical design flow (synthesis, placement, CTS, routing) under strict OpenFrame constraints including routing limits and single-domain power.
+% Performed timing-driven implementation using OpenSTA and validated final design through DRC, LVS, antenna, and timing signoff checks.}
+  % \resumeSubItem
+  %   {\textcolor{RoyalBlue}{EEG-Based Attention Classifier \faLink}
+  %   --- Python, DSP, KNN}
+  %   {Built an attention-state classifier over EEG data from 5 subjects. Applied CAR filtering,
+  %   extracted band powers via FFT across Delta--Gamma ranges, and constructed 35-dimensional
+  %   feature vectors; trained a KNN model achieving up to \textbf{100\% accuracy}. Analyzed
+  %   channel/band importance per subject and evaluated overfitting across full vs.\ targeted
+  %   feature sets.}
+
+  % \resumeSubItem
+  %   {\href{https://github.com/aae121/AUCourier}{\textcolor{RoyalBlue}{AUCourier \faLink}}
+  %   --- C++, Blockchain, TypeScript, Figma}
+  %   {Blockchain-backed campus delivery platform with AI route optimization cutting simulated
+  %   delivery times by \textbf{40\%} and a support chatbot reducing resolution times by
+  %   \textbf{50\%}. Led frontend, smart contract, and chatbot module integration.}
+
+% \resumeSubHeadingListEnd
+
+% %-----------RESEARCH & HONORS-----------
+\section{\textbf{Certifications \& Honors}}
+\resumeItemListStart
+
+\resumeItem{\textbf{\href{https://drive.google.com/file/d/1zHXZO1ggvpE2cFWfet_VHq2_9HLYhuFK/view?usp=drivesdk}{Entrepreneurship Exchange Program}} \hfill \textit{Sep.\ 2025 -- Nov.\ 2025}\\
+William Davidson Institute, University of Michigan, in collaboration with AUC Onsi Sawiris School of Business, the Aspen Institute, and the U.S. Department of State.}
+
+\resumeItem{\textbf{\href{https://drive.google.com/file/d/1eRVTCxl_pI3btrcGR07uR1oycbL1oB5E/view?usp=drivesdk}{EURECA Undergraduate Research Conference (RCC 2025)}} \hfill \textit{Feb.\ 2025}\\
+Presented \textit{Bias in Artificial Intelligence: A Controversial Issue Through an ESI Lens} at AUC's 19th Annual Undergraduate Research Conference; recognized for contributions to undergraduate research in ethics and technology.}
+
+\resumeItem{\textbf{\href{https://aucegypt0-my.sharepoint.com/:i:/g/personal/aae121_aucegypt_edu/IQAHOTiS2P-jQZQFdDkfMGFzAQtaahUOxiOXRsWny7U9pTU?e=0R32xI}{Schneider Global Student Experience 2024}} \hfill \textit{Jun.\ 2024 -- Aug.\ 2024}\\
+Participant -- Sustainability as a Business}
+
+\resumeItem{\textbf{\href{https://www.coursera.org/account/accomplishments/verify/EXJ943U9LVQY}{Google UX Design Professional Certificate}} \hfill \textit{May 2022}
+
+
+\resumeItemListEnd
+% \resumeSubItem{Technical Survey: Smart Agriculture Using Pervasive \& Distributed Systems --- Spring 2026}
+  %   {Co-authored a 10+ page IEEE-formatted technical survey covering IoT sensor networks,
+  %   edge/fog/cloud architectures, distributed coordination, fault tolerance, and energy sustainability
+  %   in smart agricultural systems; comparative analysis across scalability, latency, and deployment
+  %   cost, under the supervision of Dr. Amr Elkadi, Chair of the Computer Science and Engineering Department, The American University in Cairo. \textit{Feb. --- May 2026.}}
+% \resumeSubItem
+% {\href{https://github.com/kirollos21/AI-PoC-generator-Thesis}{\textcolor{RoyalBlue}{AI Agentic Vulnerability Exploit Platform (GP Sponsored by CyShield) \faLink}}
+% --- Python, FastAPI, Docker, Kubernetes, LLMs}
+% {Designed and implemented a distributed multi-agent system (recon, synthesis, validation, sandboxing, reporting) that converts CVE records into verified exploits.
+% Built scalable backend services exposing 50+ REST APIs using FastAPI and deployed containerized workflows on Kubernetes.
+% Implemented secure sandboxed execution pipelines for exploit validation and integrated observability using Prometheus and Grafana for system monitoring and debugging.
+% Achieved \textbf{80\% improvement} in verified exploit success rate compared to single-prompt baseline through agent orchestration and validation logic.}
+
+
+\end{document}

@@ -1,0 +1,404 @@
+/* =====================================================================
+   narrator.css — illustrated Ahmed as the guide.
+   Additive layer: hero avatar (photo → illustration), and a fixed
+   "guide" dock that changes pose + speech per section.
+   Theme-aware (uses existing tokens), reduced-motion safe, never
+   blocks interaction (pointer-events:none on the dock).
+   ===================================================================== */
+
+:root {
+  --nrx-ease: cubic-bezier(.16, 1, .3, 1);
+  --nrx-spring: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* ------------------------------------------------------------------ */
+/* HERO — illustrated waving Ahmed replaces the photographic hero      */
+/* ------------------------------------------------------------------ */
+
+/* the greeting line above the name */
+.hero__hey {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: clamp(.8rem, 1.5vw, 1.05rem);
+  letter-spacing: .28em;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: clamp(10px, 1.6vh, 18px);
+  overflow: hidden;
+}
+.hero__hey > span {
+  display: inline-block;
+  transform: translateY(110%);
+  animation: nrx-rise 1s var(--nrx-ease) .1s both;
+}
+.hero__hey i { color: var(--text-3); }
+
+/* avatar stage */
+.hero-avatar {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 905 / 760;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+/* the old photographic hero is retired entirely — never paint it,
+   even for a frame before narrator.js removes the node. The element
+   stays in the DOM (hidden) so app.js's cached refs never go null. */
+.hero__portrait .portrait,
+.hero-avatar .portrait { display: none !important; }
+/* the illustrated character.
+   Opacity + blur are static (transition-driven) so the transform-only
+   entrance / wave / float animations can never clobber them. */
+.hero-avatar__char {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  opacity: 0;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)) blur(10px);
+  transform: translateY(24px) scale(.97);
+  transform-origin: 62% 100%;
+  will-change: transform, opacity, filter;
+  transition: opacity .8s var(--nrx-ease), filter .8s var(--nrx-ease);
+}
+.hero-avatar.is-morphed .hero-avatar__char {
+  opacity: 1;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, .45)) blur(0);
+  animation: nrx-avatar-in 1.1s var(--nrx-ease) forwards;
+}
+.hero-avatar.is-waving .hero-avatar__char { animation: nrx-wave 2.4s var(--nrx-ease) 2; }
+@keyframes nrx-avatar-in {
+  0%   { transform: translateY(24px) scale(.97); }
+  100% { transform: translateY(0) scale(1); }
+}
+@keyframes nrx-wave {
+  0%, 100% { transform: rotate(0deg); }
+  20% { transform: rotate(2.2deg); }
+  40% { transform: rotate(-1.4deg); }
+  60% { transform: rotate(1.6deg); }
+  80% { transform: rotate(-.8deg); }
+}
+/* scan bar that sweeps during the photo→illustration reveal */
+.hero-avatar__scan {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  height: 3px;
+  z-index: 3;
+  top: 0;
+  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  box-shadow: 0 0 22px 3px var(--amber-soft);
+  opacity: 0;
+  pointer-events: none;
+}
+.hero-avatar.is-scanning .hero-avatar__scan {
+  animation: nrx-scan 1.15s var(--nrx-ease) forwards;
+}
+@keyframes nrx-scan {
+  0% { top: 0; opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { top: 100%; opacity: 0; }
+}
+/* wireframe overlay that flashes on the photo as it converts */
+.hero-avatar__grid {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0;
+  background-image:
+    linear-gradient(var(--amber-soft) 1px, transparent 1px),
+    linear-gradient(90deg, var(--amber-soft) 1px, transparent 1px);
+  background-size: 26px 26px;
+  -webkit-mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent 72%);
+  mask-image: radial-gradient(60% 60% at 50% 45%, #000, transparent 72%);
+}
+.hero-avatar.is-scanning .hero-avatar__grid { animation: nrx-grid-flash 1.15s var(--nrx-ease) forwards; }
+@keyframes nrx-grid-flash {
+  0% { opacity: 0; } 30% { opacity: .8; } 70% { opacity: .5; } 100% { opacity: 0; }
+}
+/* soft glow behind the character */
+.hero-avatar__halo {
+  position: absolute;
+  left: 50%; bottom: 4%;
+  width: 78%; height: 70%;
+  transform: translateX(-50%);
+  z-index: 0;
+  background: radial-gradient(50% 50% at 50% 50%, var(--amber-soft), transparent 70%);
+  opacity: 0;
+  transition: opacity 1.2s var(--nrx-ease);
+}
+.hero-avatar.is-morphed .hero-avatar__halo { opacity: 1; }
+
+/* reveal-driven float once settled (subtle idle) */
+.hero-avatar.is-idle .hero-avatar__char {
+  animation: nrx-float 6s ease-in-out infinite;
+}
+@keyframes nrx-float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-9px) rotate(0deg); }
+}
+
+@keyframes nrx-rise { to { transform: none; } }
+
+/* ------------------------------------------------------------------ */
+/* THE GUIDE DOCK — fixed, pose swaps per section                      */
+/* ------------------------------------------------------------------ */
+.nrx {
+  position: fixed;
+  z-index: 120;                 /* under topbar(300)/overlays(800), above content */
+  bottom: 0;
+  right: clamp(2px, 1.4vw, 20px);
+  width: clamp(160px, 15vw, 232px);
+  pointer-events: none;         /* never blocks the CV */
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .6s var(--nrx-ease), visibility .6s;
+}
+.nrx.is-live { opacity: 1; visibility: visible; }
+.nrx[data-side="left"] {
+  right: auto;
+  left: clamp(2px, 1.4vw, 20px);
+  align-items: flex-start;
+}
+
+/* figure */
+.nrx__figure {
+  position: relative;
+  width: 100%;
+  height: clamp(200px, 26vh, 300px);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.nrx__figure::after {         /* grounding glow */
+  content: "";
+  position: absolute;
+  left: 50%; bottom: 6%;
+  width: 72%; height: 42%;
+  transform: translateX(-50%);
+  background: radial-gradient(50% 50% at 50% 50%, var(--amber-soft), transparent 72%);
+  z-index: 0;
+}
+.nrx__char {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 18px 30px rgba(0, 0, 0, .4));
+  will-change: transform, opacity, filter;
+  transition:
+    opacity .5s var(--nrx-ease),
+    transform .7s var(--nrx-spring),
+    filter .5s var(--nrx-ease);
+}
+.nrx[data-mirror="1"] .nrx__char { transform: scaleX(-1); }  /* flip to point inward */
+.nrx.is-swapping .nrx__char {
+  opacity: 0;
+  transform: translateY(26px) scale(.94);
+  filter: drop-shadow(0 18px 30px rgba(0,0,0,.4)) blur(6px);
+}
+.nrx[data-mirror="1"].is-swapping .nrx__char {
+  transform: scaleX(-1) translateY(26px) scale(.94);
+}
+
+/* speech panel — futuristic, theme-aware */
+.nrx__bubble {
+  position: relative;
+  max-width: min(340px, 78vw);
+  margin-bottom: -6px;
+  padding: 13px 16px 14px;
+  background: color-mix(in srgb, var(--surface) 82%, transparent);
+  border: 1px solid var(--line-2);
+  border-radius: 3px 14px 14px 14px;
+  backdrop-filter: blur(14px) saturate(1.3);
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .34), inset 0 1px 0 var(--hover-2);
+  transform: translateY(10px) scale(.96);
+  opacity: 0;
+  transition: opacity .5s var(--nrx-ease), transform .6s var(--nrx-spring);
+}
+.nrx[data-side="left"] .nrx__bubble { border-radius: 14px 3px 14px 14px; }
+.nrx.is-open .nrx__bubble { opacity: 1; transform: none; }
+.nrx.is-swapping .nrx__bubble { opacity: 0; transform: translateY(10px) scale(.96); }
+
+/* amber corner accent + section number */
+.nrx__bubble::before {
+  content: "";
+  position: absolute;
+  top: 8px; left: 8px;
+  width: 12px; height: 12px;
+  border-top: 1px solid var(--amber);
+  border-left: 1px solid var(--amber);
+  opacity: .8;
+}
+.nrx[data-side="left"] .nrx__bubble::before {
+  left: auto; right: 8px;
+  border-left: 0; border-right: 1px solid var(--amber);
+}
+.nrx__num {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: .58rem;
+  letter-spacing: .24em;
+  color: var(--amber);
+  margin-bottom: 6px;
+  text-align: right;
+}
+.nrx[data-side="left"] .nrx__num { text-align: left; }
+.nrx__text {
+  font-family: var(--f-text);
+  font-size: clamp(.98rem, 1.15vw, 1.12rem);
+  line-height: 1.4;
+  color: var(--text);
+  letter-spacing: -.01em;
+}
+.nrx__sub {
+  display: block;
+  margin-top: 5px;
+  font-family: var(--f-mono);
+  font-size: .66rem;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  color: var(--text-3);
+}
+/* animated connector from bubble toward the character */
+.nrx__tail {
+  position: absolute;
+  right: 26px;
+  bottom: -14px;
+  width: 1px;
+  height: 16px;
+  background: linear-gradient(var(--amber), transparent);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform .5s var(--nrx-ease) .15s;
+}
+.nrx[data-side="left"] .nrx__tail { right: auto; left: 26px; }
+.nrx.is-open .nrx__tail { transform: scaleY(1); }
+.nrx__tail::after {
+  content: "";
+  position: absolute;
+  left: -2px; bottom: 0;
+  width: 5px; height: 5px;
+  background: var(--amber);
+  border-radius: 50%;
+  box-shadow: 0 0 8px var(--amber);
+}
+
+/* a tiny status chip on the figure, engineering flavour */
+.nrx__chip {
+  position: absolute;
+  top: 4px;
+  z-index: 2;
+  right: 0;
+  font-family: var(--f-mono);
+  font-size: .5rem;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  border: 1px solid var(--line);
+  padding: 3px 6px;
+  background: color-mix(in srgb, var(--bg) 70%, transparent);
+  opacity: 0;
+  transition: opacity .5s var(--nrx-ease) .2s;
+}
+.nrx[data-side="left"] .nrx__chip { right: auto; left: 0; }
+.nrx.is-open .nrx__chip { opacity: 1; }
+
+/* ------------------------------------------------------------------ */
+/* RESPONSIVE                                                          */
+/* ------------------------------------------------------------------ */
+/* The tall side guide only runs on very wide screens that actually have
+   margin outside the 1500px content column. Below that we drop to a small
+   corner guide so the character can never sit on top of the CV. */
+@media (max-width: 1500px) {
+  .nrx {
+    right: 8px;
+    width: min(78vw, 340px);
+    flex-direction: row;
+    align-items: flex-end;
+    gap: 8px;
+  }
+  .nrx[data-side="left"] { left: 8px; right: auto; }
+  .nrx__figure { width: 104px; height: 138px; flex: none; }
+  .nrx__bubble { max-width: min(240px, 62vw); margin-bottom: 24px; padding: 10px 12px; }
+  .nrx__tail { display: none; }
+  .nrx__chip { display: none; }
+  .nrx__sub { display: none; }
+}
+@media (max-width: 560px) {
+  .nrx__figure { width: 74px; height: 96px; }
+  .nrx__text { font-size: .9rem; }
+}
+
+/* ------------------------------------------------------------------ */
+/* REDUCED MOTION — content stays, choreography drops                  */
+/* ------------------------------------------------------------------ */
+@media (prefers-reduced-motion: reduce) {
+  .hero__hey > span { animation: none; transform: none; }
+  .hero-avatar .portrait { opacity: 0; }
+  .hero-avatar__char { opacity: 1; transform: none; filter: drop-shadow(0 20px 40px rgba(0,0,0,.4)); animation: none !important; }
+  .hero-avatar__halo { opacity: 1; }
+  .hero-avatar__scan, .hero-avatar__grid { display: none; }
+  .nrx__char, .nrx__bubble, .nrx__tail, .nrx__chip { transition: opacity .3s linear; }
+  .nrx.is-swapping .nrx__char { transform: none; filter: none; }
+  .nrx.is-swapping .nrx__bubble { transform: none; }
+}
+
+/* =====================================================================
+   Fixes layered on top of the enhancement layer
+   ===================================================================== */
+
+/* Experience: keep the role's date/location clear of the floating card
+   (previously the date sat behind the top-right image frame). */
+@media (min-width: 1080px) {
+  .section--exp .role__head { grid-template-columns: minmax(0, 1fr); }
+  .section--exp .role__meta {
+    grid-column: 1; grid-row: auto;
+    text-align: left; align-items: flex-start;
+    flex-direction: row; gap: 16px; margin-top: 10px;
+  }
+  /* reserve the right zone the floating frame lives in, so header + intro
+     text never tuck underneath it */
+  .section--exp .role__head,
+  .section--exp .role__lede { padding-right: min(420px, 35vw); }
+}
+
+/* Certificates: show the top of the document (name/header) rather than a
+   cropped middle slice, and give the thumb a clean develop-in reveal. */
+.ux-cert-thumb img { object-position: top center; }
+@keyframes nrx-cert-develop {
+  0%   { opacity: 0; clip-path: inset(0 0 100% 0); filter: saturate(.4) contrast(1.1); }
+  100% { opacity: 1; clip-path: inset(0 0 0 0); filter: none; }
+}
+.award.is-in .ux-cert-thumb img,
+.ux-edu-cert.is-in .ux-cert-thumb img { animation: nrx-cert-develop .8s var(--nrx-ease) both; }
+/* hover sheen sweeping across a certificate thumb */
+.ux-cert-thumb::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: linear-gradient(115deg, transparent 40%, var(--hover-2) 50%, transparent 60%);
+  transform: translateX(-120%); transition: transform .7s var(--nrx-ease);
+}
+.ux-cert-thumb:hover::after,
+.ux-cert-thumb:focus-visible::after { transform: translateX(120%); }
+/* lightbox: the certificate resolves in rather than popping */
+.ux-overlay.is-open .ux-cert__stage img { animation: nrx-cert-develop .7s var(--nrx-ease) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .award.is-in .ux-cert-thumb img,
+  .ux-edu-cert.is-in .ux-cert-thumb img,
+  .ux-overlay.is-open .ux-cert__stage img { animation: none; }
+  .ux-cert-thumb::after { display: none; }
+}
